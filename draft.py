@@ -1,11 +1,9 @@
+from functions.data import download_data
+import plotly.graph_objects as go 
 
-import plotly.express as px
-from functions.data import dowload_data
+df = download_data('NVDA')
 
-df = dowload_data ('BTC-USD')
+df['ME9'] = df['Close'].rolling(9).mean()
+df['ME72'] = df['Close'].rolling(72).mean()
 
-px.line(
-    df, 
-    x= 'Date',
-    y= 'Close'
-)
+fig = go.Figure()
